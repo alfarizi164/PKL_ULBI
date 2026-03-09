@@ -1,0 +1,49 @@
+@model InventarisWeb.Models.BarangKeluar
+
+@{
+    ViewData["Title"] = "Input Barang Keluar";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-danger text-white text-center py-3 rounded-top">
+                <h4 class="mb-0 fw-bold">📤 Input Barang Keluar</h4>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form asp-action="Create">
+                    <div asp-validation-summary="All" class="text-danger mb-3 fw-bold"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="IdBarang" class="form-label fw-bold text-secondary">Pilih Barang</label>
+                        <select asp-for="IdBarang" class="form-select" asp-items="ViewBag.IdBarang">
+                            <option value="">-- Pilih Barang --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Jumlah" class="form-label fw-bold text-secondary">Jumlah Keluar</label>
+                            <input asp-for="Jumlah" class="form-control" type="number" min="1" required />
+                            <span asp-validation-for="Jumlah" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Tanggal" class="form-label fw-bold text-secondary">Tanggal</label>
+                            <input asp-for="Tanggal" class="form-control" type="date" required />
+                            <span asp-validation-for="Tanggal" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger fw-bold">Simpan Transaksi</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Kembali ke Daftar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

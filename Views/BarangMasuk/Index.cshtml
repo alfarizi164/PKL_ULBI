@@ -1,0 +1,62 @@
+@model IEnumerable<InventarisWeb.Models.BarangMasuk>
+
+@{
+    ViewData["Title"] = "Barang Masuk";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+    <h2 class="fw-bold m-0 text-success">📥 Data Barang Masuk</h2>
+    <a asp-action="Create" class="btn btn-success shadow-sm fw-bold">
+        + Input Barang Masuk
+    </a>
+</div>
+
+<div class="card shadow-sm border-0 rounded-3">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">Nama Barang</th>
+                        <th class="text-center">Jumlah Masuk</th>
+                        <th>Tanggal Masuk</th>
+                        <th class="text-center" style="width: 200px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">
+                                <em>Belum ada data barang masuk.</em>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model) {
+                            <tr>
+                                <td class="ps-4 fw-bold text-secondary">
+                                    @Html.DisplayFor(modelItem => item.IdBarangNavigation.NamaBarang)
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-success rounded-pill px-3 py-2">
+                                        + @Html.DisplayFor(modelItem => item.Jumlah)
+                                    </span>
+                                </td>
+                                <td>
+                                    <small class="text-muted">@Html.DisplayFor(modelItem => item.Tanggal)</small>
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="Edit" asp-route-id="@item.IdMasuk" class="btn btn-sm btn-warning text-dark fw-bold">Edit</a>
+                                    <a asp-action="Details" asp-route-id="@item.IdMasuk" class="btn btn-sm btn-info text-white fw-bold">Detail</a>
+                                    <a asp-action="Delete" asp-route-id="@item.IdMasuk" class="btn btn-sm btn-danger text-white">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+@model InventarisWeb.Models.Barang
+
+@{
+    ViewData["Title"] = "Edit Data Barang";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-warning text-dark text-center py-3 rounded-top">
+                <h4 class="mb-0 fw-bold">✏️ Edit Data Barang</h4>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <input type="hidden" asp-for="IdBarang" />
+                    
+                    <div class="mb-3">
+                        <label asp-for="NamaBarang" class="form-label fw-bold text-secondary">Nama Barang</label>
+                        <input asp-for="NamaBarang" class="form-control" required />
+                        <span asp-validation-for="NamaBarang" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Kategori" class="form-label fw-bold text-secondary">Kategori</label>
+                        <input asp-for="Kategori" class="form-control" required />
+                        <span asp-validation-for="Kategori" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="Stok" class="form-label fw-bold text-secondary">Stok Saat Ini</label>
+                            <input asp-for="Stok" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="Stok" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="TanggalInput" class="form-label fw-bold text-secondary">Tanggal Input</label>
+                            <input asp-for="TanggalInput" class="form-control" type="date" />
+                            <span asp-validation-for="TanggalInput" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning fw-bold text-dark">Simpan Perubahan</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Batal & Kembali</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

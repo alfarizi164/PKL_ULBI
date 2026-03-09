@@ -1,0 +1,49 @@
+@model InventarisWeb.Models.Barang
+
+@{
+    ViewData["Title"] = "Hapus Barang";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 rounded-3 border-danger border-top border-3">
+            <div class="card-header bg-danger text-white text-center py-3 rounded-top">
+                <h4 class="mb-0 fw-bold">🗑️ Hapus Data Barang</h4>
+            </div>
+            <div class="card-body p-4 bg-white text-center">
+                
+                <h5 class="text-danger mb-4">Apakah Anda yakin ingin menghapus barang ini?</h5>
+                
+                <table class="table table-bordered text-start mb-4">
+                    <tbody>
+                        <tr>
+                            <th class="bg-light w-50">Nama Barang</th>
+                            <td class="fw-bold">@Html.DisplayFor(model => model.NamaBarang)</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Kategori</th>
+                            <td>@Html.DisplayFor(model => model.Kategori)</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Sisa Stok</th>
+                            <td>@Html.DisplayFor(model => model.Stok) Unit</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="alert alert-warning text-start" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill"></i> <strong>Perhatian:</strong> Menghapus master barang mungkin akan gagal jika barang ini masih memiliki riwayat barang masuk/keluar.
+                </div>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="IdBarang" />
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <button type="submit" class="btn btn-danger px-4 fw-bold">Ya, Hapus Data</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4">Batal</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
