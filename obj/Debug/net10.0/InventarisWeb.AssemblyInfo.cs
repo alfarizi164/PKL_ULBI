@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InventarisWeb")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+10a02d3723399a47a8d37dbb47ca4735550a7857")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d8743015d95ed027c811176444b2738ada1f5fc9")]
 [assembly: System.Reflection.AssemblyProductAttribute("InventarisWeb")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InventarisWeb")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

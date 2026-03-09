@@ -6,9 +6,14 @@
 
 <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
     <h2 class="fw-bold m-0 text-secondary">📦 Data Master Barang</h2>
-    <a asp-action="Create" class="btn btn-primary shadow-sm fw-bold">
-        + Tambah Barang Baru
-    </a>
+    <div>
+        <a asp-action="Create" class="btn btn-primary shadow-sm fw-bold me-2">
+            + Tambah Barang Baru
+        </a>
+        <a href="http://localhost/Reports/report/LaporanMasterBarang" target="_blank" class="btn btn-success shadow-sm fw-bold">
+            <i class="bi bi-printer"></i> Cetak Laporan
+        </a>
+    </div>
 </div>
 
 <div class="card shadow-sm border-0 mb-4 bg-white rounded-3">
@@ -33,7 +38,7 @@
                         <th>Kategori</th>
                         <th class="text-center">Stok Saat Ini</th>
                         <th>Tanggal Input</th>
-                        <th class="text-center" style="width: 200px;">Aksi</th>
+                        <th class="text-center" style="width: 250px;">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -66,7 +71,7 @@
                                 <td class="text-center">
                                     <a asp-action="Edit" asp-route-id="@item.IdBarang" class="btn btn-sm btn-warning text-dark fw-bold">Edit</a>
                                     <a asp-action="Details" asp-route-id="@item.IdBarang" class="btn btn-sm btn-info text-white fw-bold">Detail</a>
-                                    <a asp-action="Delete" asp-route-id="@item.IdBarang" class="btn btn-sm btn-danger text-white">Delete</a>
+                                    <a asp-action="Delete" asp-route-id="@item.IdBarang" class="btn btn-sm btn-danger text-white fw-bold">Delete</a>
                                 </td>
                             </tr>
                         }

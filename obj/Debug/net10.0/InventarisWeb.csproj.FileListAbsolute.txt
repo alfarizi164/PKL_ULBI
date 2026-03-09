@@ -336,3 +336,4 @@ D:\InventarisPKL\InventarisWeb\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Scrip
 D:\InventarisPKL\InventarisWeb\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Scripting.resources.dll
 D:\InventarisPKL\InventarisWeb\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Scripting.resources.dll
 D:\InventarisPKL\InventarisWeb\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Scripting.resources.dll
+D:\InventarisPKL\InventarisWeb\obj\Debug\net10.0\InventarisWeb.sourcelink.json
